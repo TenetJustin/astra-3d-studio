@@ -1,0 +1,15 @@
+import {build} from 'esbuild';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {dirname,join} from 'node:path';
+const [, ,source,output,focus='']=process.argv;
+if (!source || !output) throw Error('node build.mjs input.glb output.html');
+const bytes=readFileSync(source);
+if (bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length) throw Error('Invalid GLB v2');
+const data=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+if ([...(data.images||[]),...(data.buffers||[])].some(x=>x.uri&&!x.uri.startsWith('data:'))) throw Error('Pack external dependencies before offline export');
+if ((data.extensionsUsed||[]).some(k=>['KHR_draco_mesh_compression','EXT_meshopt_compression','KHR_texture_basisu'].includes(k))) throw Error('This viewer needs uncompressed GLB or additional decoders');
+const {outputFiles}=await build({define:{FOCUS:JSON.stringify(focus)},entryPoints:['viewer.js'],bundle:true,write:false,format:'iife',minify:true,target:'es2020',legalComments:'inline'});
+const license=readFileSync(join(dirname(createRequire(import.meta.url).resolve('three')),'..','LICENSE'),'utf8');
+const page=readFileSync('template.html','utf8').replace('%%DATA%%',()=>bytes.toString('base64')).replace('/*VIEW*/',()=>outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
+writeFileSync(output,page+'\n<!-- Three.js\n'+license+'-->\n',{flag:'wx'});

@@ -1,0 +1,5 @@
+id,u,v,x,z,role
+southwest,100,280,0,90,fit
+northwest,100,100,0,0,fit
+northeast,340,100,120,0,fit
+southeast,340,280,120.3,90.4,check

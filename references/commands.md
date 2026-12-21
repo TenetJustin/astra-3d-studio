@@ -1,0 +1,54 @@
+# 操作手册
+
+在项目副本中运行。将 SKILL 设为实际的技能目录，BLENDER 设为匹配工程的可执行文件。macOS 常见路径为 /Applications/Blender.app/Contents/MacOS/Blender。不要在技能目录存放项目数据。查看器和地点模板需要 Node 与 npm，合成需要 FFmpeg 与 ffprobe。
+
+## 检查与修改
+
+先核实文件版本、外链路径、合成器写出节点、插件和驱动。关闭自动执行可能影响依赖脚本的项目，需单独检查。默认操作当前场景，使用新输出目录。复杂绑定或库覆盖先写任务专用脚本。
+
+```sh
+SKILL="$HOME/.agents/skills/astra-3d-studio"
+BLENDER=blender
+"$BLENDER" -b --factory-startup --disable-autoexec source.blend --python-exit-code 1 -P "$SKILL/scripts/scene.py" -- --out audit-v1
+```
+
+读取 inventory.json 的对象名、层级、单位、修改器、世界矩阵、材质槽和外链。依据用户要求写 patch.json，样例如下。颜色为线性 RGB，位置为父空间坐标，缩放是绝对比例。只写需要修改的属性。
+
+```json
+{"Cap":{"material":{"slot":0,"color":[0.12,0.35,0.08],"roughness":0.32}}}
+```
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec source.blend --python-exit-code 1 -P "$SKILL/scripts/scene.py" -- --out v2 --patch patch.json --glb --frames 1 2 3 --size 640 360 --samples 8 --no-denoise --device CPU
+```
+
+- 参数可以独立使用。补丁只接受 location、正数 scale 和 material。material 支持指定槽内与活动输出直接连接的 Principled BSDF 上未接线的 color、roughness、metallic。更复杂操作保持节点网络，单独实现。选择单件时材质复制到对象槽。changes.json 比较清单可见属性，发现非指定对象变更会停止，需复核父子或约束影响。它无法检查所有形变、驱动或像素。
+- revision.blend 仅在有补丁时另存，先于预览参数和导出副本处理。外部资源应另行打包，回读检查。GLB 路径用于普通网格，会应用修改器，回读生成 roundtrip.json。带形态键、复杂绑定或程序材质请单独配置导出，检查动作，必要时烘焙贴图。回读后比对尺寸、变换、有效材质、面数和图像。显示副本不可代替可编辑源工程。
+- 渲染参数只改本次预览。取帧默认 CPU，Mac 可选 METAL，其他设备可选 OPTIX、CUDA、HIP、ONEAPI。设备不可用就诊断，不要隐性切换。timings.json 记录请求后端与写盘时间。长序列使用专用循环按未完成帧取样，保持同一进程。需要透明背景或专业合成时另配 EXR、颜色和通道。
+
+## 可选 Mac 复测
+
+把 scripts/probe_m5.py 复制到可写项目目录，用 python3 probe_m5.py 运行。每次创建新目录。比较同一脚本在两台机器的测试结果，按输入顺序编号。脚本只读取计时，不联网。基准无需每次项目重复。
+
+```sh
+python3 "$SKILL/scripts/compare.py" local/report.json cloud/report.json --frames 4
+```
+
+## 离线网页与网站
+
+将 assets/viewer 复制到新的工作目录。使用嵌入贴图、未用 Draco、Meshopt 或 KTX2 的自包含 GLB。安装锁定依赖并内联脚本、模型和许可。
+
+```sh
+cp -R "$SKILL/assets/viewer" web-preview
+(cd web-preview && npm ci --ignore-scripts && node build.mjs ../v2/scene.glb ../preview.html)
+```
+
+最后一个可选参数为加载后节点名，用于指定取景中心，例如 Cap。默认框选完整场景，巨大地面可能影响构图。模板支持拖动、缩放、复位、旋转和第一条动画的播放暂停。它使用中性展示光照。交付前用目标浏览器断网检查模型、触控和资源。网站按需求加入导航、部件选择、热点和移动端降级。大型模型优先按需加载分块资源，另行验证缓存、跨域和解码器。发布范围遵循用户授权。
+
+## 视频
+
+```sh
+python3 "$SKILL/scripts/movie.py" v2 preview.mp4 --count 3 --fps 24
+```
+
+输入为同尺寸偶数宽高的显示用 SDR PNG，默认从 frame-000001.png 开始。可选 --start、--audio 和分数帧率。音轨过短补静音，过长裁切，先确认符合剪辑需要。脚本用 FFmpeg 编码 H.264，ffprobe 计帧并完整解码，输出需支持硬链接的文件系统。发布前另验色彩、响度、音画同步和连续帧。专业母版按项目指定编码、位深和显示变换单独交付。

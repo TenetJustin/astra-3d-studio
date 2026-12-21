@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.log
+.env
+.env.*
+/assets/starter/index.html
+/park-demo/
+/M5-test-*/
+/scripts/M5-test-*/

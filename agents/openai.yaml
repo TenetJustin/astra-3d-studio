@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra 三维工作室"
+  short_description: "从参考资料建模、局部改模和渲染，按需交付可编辑工程、影片或交互网页"
+  default_prompt: "请用 $astra-3d-studio 根据当前资料创建或修改三维资产。保留已确认的部分，根据设备实测选择渲染方式，检查交付文件。"
