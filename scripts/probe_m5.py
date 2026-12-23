@@ -1,7 +1,7 @@
 """python3 probe_m5.py - fresh Blender process, no project needed, local-only.
 Only uses a factory scene. The output directory is next to this script.
 """
-import sys, os, shutil, statistics, subprocess, tempfile, time, json
+import hashlib, sys, os, shutil, statistics, subprocess, tempfile, time, json
 from pathlib import Path
 from datetime import datetime
 
@@ -18,6 +18,7 @@ if not bpy.app.background or '--factory-startup' not in sys.argv or bpy.data.fil
     raise RuntimeError("Use a factory background process only")
 out=Path(tempfile.mkdtemp(prefix='M5-test-',dir=str(Path(__file__).resolve().parent)))
 report={'blender':bpy.app.version_string,'started':datetime.now().isoformat(timespec='seconds'),
+        'probe_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'timing':'wall seconds per render including PNG, first separate from next 3',
         'denoise':False,'adaptive_sampling':False,'persistent_data':False,
         'device_note':'Requested backends, not telemetry. Inspect Blender console for fallback.',

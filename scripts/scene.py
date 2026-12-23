@@ -12,9 +12,13 @@ parser.add_argument("--device", choices=["CPU","METAL","OPTIX","CUDA","HIP","ONE
 parser.add_argument("--samples", type=int)
 parser.add_argument("--size", type=int, nargs=2)
 parser.add_argument("--no-denoise", action="store_true")
+parser.add_argument("--cycles-preview", action="store_true", help="Allow previewing other engines in Cycles")
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 if not bpy.app.background or not bpy.data.filepath:
     parser.error("Open a .blend file in background mode")
+source_engine=bpy.context.scene.render.engine
+if args.frames and source_engine!="CYCLES" and not args.cycles_preview:
+    parser.error(f"Source uses {source_engine}. Use its native pipeline or explicitly pass --cycles-preview.")
 out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=False)
 s=bpy.context.scene
@@ -123,7 +127,8 @@ if args.frames:
         status=bpy.ops.render.render(write_still=True)
         if 'FINISHED' not in status or not path.is_file(): raise RuntimeError("Missing output")
         records.append(dict(frame=f,seconds=round(time.perf_counter()-t,4),bytes=path.stat().st_size,
-          requested=args.device,samples=s.cycles.samples,denoise=s.cycles.use_denoising))
+          source_engine=source_engine,engine=s.render.engine,requested=args.device,
+          samples=s.cycles.samples,denoise=s.cycles.use_denoising))
         write("timings.json",records)
     s.frame_set(start_frame)
 if args.glb:

@@ -14,7 +14,8 @@ for i,path in enumerate(a.reports):
         if len(ts)<4 or not all(type(x) in (int,float) and math.isfinite(x) and x>0 for x in ts):
             print('Skipped incomplete run',trial['label'])
             continue
-        key=(tuple(trial['size']),trial['samples'],trial['threads'],
+        workload=doc.get('probe_sha256') or f'unverified-report-{i+1}'
+        key=(doc['blender'],workload,tuple(trial['size']),trial['samples'],trial['threads'],
              doc.get('fixed_cpu_threads') if trial['threads']=='FIXED' else None,
              doc.get('denoise'),doc.get('adaptive_sampling'),doc.get('persistent_data'))
         m=statistics.median(ts[1:])
