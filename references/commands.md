@@ -2,6 +2,11 @@
 
 在项目副本中运行。将 SKILL 设为实际的技能目录，BLENDER 设为匹配工程的可执行文件。macOS 常见路径为 /Applications/Blender.app/Contents/MacOS/Blender。不要在技能目录存放项目数据。查看器和地点模板需要 Node 与 npm，合成需要 FFmpeg 与 ffprobe。
 
+## 选择入口
+
+- 一次完成几何检查、复拍和交付，请看[组合工作流](studio.md)。只运行某一步时沿用本页命令。
+- [按剖面建模及检查 UV](geometry.md) · [参数与作用范围](parameters.md) · [五视角、差异图和转台](views.md) · [导出与回读](export.md)
+
 ## 检查与修改
 
 先核实文件版本、外链路径、合成器写出节点、插件和驱动。关闭自动执行可能影响依赖脚本的项目，需单独检查。默认操作当前场景，使用新输出目录。复杂绑定或库覆盖先写任务专用脚本。
@@ -22,8 +27,8 @@ BLENDER=blender
 "$BLENDER" -b --factory-startup --disable-autoexec source.blend --python-exit-code 1 -P "$SKILL/scripts/scene.py" -- --out v2 --patch patch.json --glb --frames 1 2 3 --size 640 360 --samples 8 --no-denoise --device CPU
 ```
 
-- 参数可以独立使用。补丁只接受 location、正数 scale 和 material。material 支持指定槽内与活动输出直接连接的 Principled BSDF 上未接线的 color、roughness、metallic。更复杂操作保持节点网络，单独实现。选择单件时材质复制到对象槽。changes.json 比较清单可见属性，发现非指定对象变更会停止，需复核父子或约束影响。它无法检查所有形变、驱动或像素。
-- revision.blend 仅在有补丁时另存，先于预览参数和导出副本处理。外部资源应另行打包，回读检查。GLB 路径用于普通网格，会应用修改器，回读生成 roundtrip.json。带形态键、复杂绑定或程序材质请单独配置导出，检查动作，必要时烘焙贴图。回读后比对尺寸、变换、有效材质、面数和图像。显示副本不可代替可编辑源工程。
+- 参数可以独立使用。兼容原有 location、正数 scale 和 material。2.0 还支持 rotation_deg、modifiers、nodes、shape_keys、pose、data，按[参数说明](parameters.md)使用。material 支持指定槽内与活动输出直接连接的 Principled BSDF 上未接线的 color、roughness、metallic。更复杂操作保持节点网络，单独实现。选择单件时材质复制到对象槽。changes.json 比较清单可见属性，发现非指定对象变更会停止，需复核父子或约束影响。它无法检查所有形变、驱动或像素。
+- revision.blend 仅在有补丁时另存，先于预览参数和导出副本处理。外部资源应另行打包，回读检查。普通网格应用修改器。带形态键时自动选择支持的路径，详见[回读检查](export.md)。回读会生成 roundtrip.json 和 glb-validation.json。仅验收通过才交付 scene.glb。复杂绑定或程序材质按需另做导出副本与贴图烘焙。回读后比对尺寸、变换、有效材质、面数和图像。显示副本不可代替可编辑源工程。
 - 渲染参数只改本次预览。取帧为 Cycles 预览。其他引擎保留原路径复现，只有明确要改用 Cycles 做预览时才传入 `--cycles-preview`。取帧默认 CPU，Mac 可选 METAL，其他设备可选 OPTIX、CUDA、HIP、ONEAPI。设备不可用就诊断，不要隐性切换。timings.json 记录请求后端与写盘时间。长序列使用专用循环按未完成帧取样，保持同一进程。需要透明背景或专业合成时另配 EXR、颜色和通道。
 
 ## 可选 Mac 复测
@@ -53,7 +58,7 @@ cp -R "$SKILL/assets/viewer" web-preview
 (cd web-preview && npm ci --ignore-scripts && node build.mjs ../v2/scene.glb ../preview.html)
 ```
 
-最后一个可选参数为加载后节点名，用于指定取景中心，例如 Cap。默认框选完整场景，巨大地面可能影响构图。模板支持拖动、缩放、复位、旋转和第一条动画的播放暂停。它使用中性展示光照。交付前用目标浏览器断网检查模型、触控和资源。网站按需求加入导航、部件选择、热点和移动端降级。大型模型优先按需加载分块资源，另行验证缓存、跨域和解码器。发布范围遵循用户授权。
+最后一个可选参数为加载后节点名，用于指定取景中心，例如 Cap。默认框选完整场景，巨大地面可能影响构图。模板支持拖动、缩放、复位和旋转。有动作时可选片段、播放暂停、拖动时间轴。存在形态键时可选网格与目标并调整预览权重，动作轨道播放时可能再次接管权重。网页预览不回写源工程。它使用中性展示光照。交付前用目标浏览器断网检查模型、触控和资源。网站按需求加入导航、部件选择、热点和移动端降级。大型模型优先按需加载分块资源，另行验证缓存、跨域和解码器。发布范围遵循用户授权。
 
 ## 视频
 

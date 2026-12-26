@@ -1,10 +1,37 @@
-# Astra 3D Studio
+# Astra 3D Studio 2.0
 
 **用自然语言创建、修改和交付可编辑的三维作品。** 这是一个给 Codex 使用的 Skill。你可以从一句描述、照片、图纸或已有的 Blender 工程开始，让 Codex 建立模型、调整指定部件，再按需导出图片、视频、GLB 或可离线打开的交互网页。
 
 例如，你可以先做一台相机，下一轮只换镜头环的材质，最后用同一个模型做产品展示页。Skill 会引导 Codex 保留原工程、检查改动范围，并重新打开交付文件验证结果。
 
 [安装](#安装) · [试跑示例](#试跑示例) · [常用指令](#常用指令) · [脚本手册](references/commands.md) · [渲染策略](references/render.md)
+
+## 2.0 快速上手
+
+继续使用 `$astra-3d-studio`。已有项目不需要迁移。旧的对象名补丁、场地模板、视频工具、设备测试和逐镜验收仍可用。[版本说明与测试方法](CHANGELOG.md)
+
+**试一次只改釉色的任务**。在 Codex 发送下面的指令，验证同一个模型能否反复修改。
+
+> $astra-3d-studio 用内置 geometry.json 制作青瓷花瓶。按 vase-patch.json 只调整釉面颜色和粗糙度，保留金边、底圈、形状和相机。生成五个角度的材质、白模和线框对照图，检查几何、UV 与 GLB 回读。看完图再说明修改是否符合要求。交付两版 Blender 工程和新版 GLB。
+
+也可以在独立工作目录运行下方命令。需要 Blender、Python 和 Pillow 9.1+。完整参数见[组合工作流](references/studio.md)。
+
+```sh
+SKILL="$HOME/.agents/skills/astra-3d-studio"
+python3 "$SKILL/scripts/studio.py" "$SKILL/assets/geometry.json" \
+  --out vase-check --by-id --patch "$SKILL/assets/vase-patch.json" \
+  --require-closed --require-uv --require-material --size 256 --samples 4 --glb
+```
+
+先看 `vase-check/comparison.png`。上面两排显示青色和蓝色釉面，下一排显示放大的像素差异。白模和线框可以帮助发现意外的形状变化。新模型保存在 `edit/revision.blend`，通过回读的 GLB 在 `export/scene.glb`。技术检查与视觉结论分开记录。
+
+| 想做什么 | 使用哪些工具 |
+| --- | --- |
+| 从毫米剖面建立带内壁、UV 和分区材质的旋转体 | [geometry.py 与网格检查](references/geometry.md) |
+| 调整修改器、节点输入、表情、姿态、镜头或灯光 | [scene.py 参数与改动范围](references/parameters.md) |
+| 同机位比较新旧版本，制作转台视频 | [多视角、灰模、线框与差异图](references/views.md) |
+| 验证 GLB 中的部件、材质、形态键、骨骼和动作 | [导出覆盖范围与限制](references/export.md) |
+| 在离线网页切换动作、拖动时间轴和调整形态权重 | [GLB 查看器](references/commands.md#离线网页与网站) |
 
 ## 写实任务
 
@@ -25,12 +52,15 @@ git clone https://github.com/TenetJustin/astra-3d-studio.git "$HOME/.agents/skil
 
 确认 `astra-3d-studio/SKILL.md` 直接位于技能目录内。打开 Codex，在项目对话里输入 `$astra-3d-studio` 选中它。若列表还没刷新，重启 Codex。安装步骤不需要在 Blender 的插件面板中操作。
 
+已经通过 Git 安装的用户可在技能目录运行 `git status --short`，确认本地改动已妥善保留，再运行 `git pull --ff-only`。ZIP 安装请先备份本地修改再更新整个技能目录，保留同目录的脚本依赖。项目工程单独存放。
+
 ### 按任务准备工具
 
 | 你想做什么 | 运行环境需要什么 |
 | --- | --- |
 | 试跑下方网页示例、制作 GLB 查看器 | Node.js 18+、npm，以及支持 WebGL 2 的浏览器 |
 | 建模、改模、渲染或从 Blender 导出 GLB | 能打开源工程的 [Blender](https://www.blender.org/download/)，通过其内置 Python 执行脚本 |
+| 组合工作流、同机位对照拼图 | Python 3.9+ 与 Blender，拼图需在普通 Python 环境中安装 Pillow 9.1+。已用 Blender 4.3.2 测试 |
 | 校准图纸、检查场地或比较渲染耗时 | Python 3.9+，可选安装 Shapely 2 做平面拓扑检查 |
 | 把连续 PNG 帧合成为 MP4 | Python 3.9+、带 libx264 的 FFmpeg 和 ffprobe |
 
@@ -91,7 +121,7 @@ npm run build
 - **需要反复改模**时，保留原生工程和外部贴图。GLB 适合交换和展示，部分 Blender 节点、修改器和驱动无法完整迁移。
 - **从实景或历史资料复原**时，按对象区分有证据的细节和推断。单张照片不能确定所有尺寸和背面结构。参见[空间基准](references/survey.md)与[场地建模](references/modeling.md)。
 - **设备资源有限**时，先检查构图，再用最终分辨率试渲关键区域。批量任务按代表帧估算时间和存储，云端 GPU 需另行配置。参见[设备与预算](references/render.md)。
-- **直接调用脚本**时，先阅读[操作手册](references/commands.md)。内置补丁工具覆盖位置、正数缩放和简单材质输入。角色绑定、复杂节点、流体模拟等需要 Codex 根据项目编写专用代码。
+- **直接调用脚本**时，先阅读[操作手册](references/commands.md)。内置补丁提供[限定参数](references/parameters.md)的编辑。新建角色绑定、复杂节点、流体模拟等需要 Codex 根据项目编写专用代码。
 
 ## 仓库导航
 
