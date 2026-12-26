@@ -1,3 +1,12 @@
+# Astra 3D Studio 3.1.0
+
+保留 3.0 及以前的工作流与文件格式。新工具集中在[模拟与反复改稿](references/surf.md)，不改变默认的 Blender 建模入口。
+
+- 新增[选型和本机测量](references/routes.md)。可按项目比较 Blender、Rust、C++、Metal Compute 和混合路线，记录画质证据、耗时、峰值 RSS、缓存体积和修改代价。
+- 新增可独立运行的岩岸涌浪项目。Rust 多线程数值场、C++ 分块着色、NumPy 拟音、FFmpeg 合成。可单独重做材质、灯光、摄影机和声音。可选 [Metal Compute](references/optics.md) 运行俯视水体预览并对照 CPU。
+- 通用网格索引逐帧校验，支持[分块差分压缩与无损恢复](references/sparse-grid.md)。同一时间点与可见性结果派生五通道，核对实际几何摘要、诊断帧、声音事件和改稿范围。
+- 继续运行下方回归命令。原生模块测试需安装编译器并添加到 PATH，或用 RUSTC 和 CXX 指向可执行文件。检查跳过项。Linux 的 CPU 测试没有覆盖 Apple GPU，目标 Mac 需单独复验 Swift、Metal、统一内存压力和持续速度。
+
 # Astra 3D Studio 3.0.0
 
 沿用原名称、命令、资产与证据格式。旧项目不必改成新配置。新增组件均按需使用。

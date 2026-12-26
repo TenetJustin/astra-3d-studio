@@ -1,0 +1,6 @@
+{
+  "camera": {"x": -1.2, "y": 4.2, "width": 19.2, "yaw": 10, "tilt": 29, "drift_x": 0.18},
+  "sun": {"azimuth": 126, "elevation": 34, "power": 1.02},
+  "water": {"absorption": [1.60, 0.83, 0.52], "ior": 1.333, "foam": 0.7},
+  "exposure": 1.0
+}

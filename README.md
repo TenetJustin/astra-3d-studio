@@ -1,4 +1,4 @@
-# Astra 3D Studio 3.0
+# Astra 3D Studio 3.1
 
 **用自然语言创建、修改和交付可编辑的三维作品。** 这是一个给 Codex 使用的 Skill。你可以从一句描述、照片、图纸或已有的 Blender 工程开始，让 Codex 建立模型、调整指定部件，再按需导出图片、视频、GLB 或可离线打开的交互网页。
 
@@ -6,7 +6,23 @@
 
 [安装](#安装) · [试跑示例](#试跑示例) · [常用指令](#常用指令) · [脚本手册](references/commands.md) · [渲染策略](references/render.md)
 
-## 3.0 快速上手
+## 3.1 模拟与改稿
+
+**同一阵浪，换一次光。** 内置一个可以独立跑通的[岩岸涌浪项目](references/surf.md)。Rust 计算水面与退水后的湿痕，C++ 从同一份几何输出五个通道，Python 从流速、白沫和撞击事件生成双声道拟音。改夕阳、吸收系数、镜头或监听位置时，复用原来的水面运动。
+
+![用项目求解器和渲染器生成的岩岸涌浪第 41 帧](assets/surf/preview.png)
+
+> $astra-3d-studio 在我的 M5 24 GB 上，用岩岸项目先试最难的浪头。比较 CPU 线程数，核对 Metal 预览，保留第一次求解。只改太阳高度和水色，用四帧原尺寸图与几何签名核对改动，再用同一份事件表调整听音位置。告诉我画质短板、耗时、内存和缓存的实测范围。
+
+| 目标 | 使用说明 |
+| --- | --- |
+| 在 Blender、Rust、C++、Metal Compute 和混合流程中选择 | [选型、M5 内存与实测工具](references/routes.md) |
+| 一条命令制作 5 秒有声样片，再改四张关键帧 | [运行和验收](references/surf.md) · [浅水模型](references/waves.md) |
+| 只改变一个环节 | [压缩和恢复物理缓存](references/sparse-grid.md) · [俯视光学预览](references/optics.md) · [同步拟音](references/foley.md) |
+
+以上模块按需加载。普通 Blender、交互网页和旧工程无需安装 Rust 或 C++ 工具链。升级方式见[安装](#安装)。
+
+## 3.0 影片流程
 
 **新影片从最难的一小段开始。** 先看机位、实拍与光线，再测一段连续动作。样片认可后只渲缺帧。保留原有建模、场地、交互和视频入口，旧工程无需迁移。详见[更新和测试](CHANGELOG.md)。
 
@@ -80,6 +96,7 @@ git clone https://github.com/TenetJustin/astra-3d-studio.git "$HOME/.agents/skil
 | 组合工作流、同机位对照拼图 | Python 3.9+ 与 Blender，拼图需在普通 Python 环境中安装 Pillow 9.1+。已用 Blender 4.3.2 测试 |
 | 匿名对照、实拍测量、光流检查 | 分别按需准备 Pillow、NumPy、OpenCV。与渲染器的内置 Python 分开，详见[画面检查](references/visual-check.md) |
 | 校准图纸、检查场地或比较渲染耗时 | Python 3.9+，可选安装 Shapely 2 做平面拓扑检查 |
+| 独立海浪样例 | Rust 1.80+、C++17、Python 3.9+、NumPy、Pillow、FFmpeg 和 ffprobe。可选 Metal 预览另需 macOS、Swift 编译器和 Apple SDK |
 | 把连续 PNG 帧合成为 MP4 | Python 3.9+、带 libx264 的 FFmpeg 和 ffprobe |
 
 工具要装在**实际执行任务的机器**上。使用云端 Codex 时，本机的 Blender、文件和 GPU 不会自动共享到云端。首次构建网页通常需要联网下载 npm 依赖，生成的单文件 HTML 可以离线打开。
