@@ -1,10 +1,33 @@
-# Astra 3D Studio 3.2
+# Astra 3D Studio 4.0
 
 **用自然语言创建、修改和交付可编辑的三维作品。** 这是一个给 Codex 使用的 Skill。你可以从一句描述、照片、图纸或已有的 Blender 工程开始，让 Codex 建立模型、调整指定部件，再按需导出图片、视频、GLB 或可离线打开的交互网页。
 
 例如，你可以先做一台相机，下一轮只换镜头环的材质，最后用同一个模型做产品展示页。Skill 会引导 Codex 保留原工程、检查改动范围，并重新打开交付文件验证结果。
 
 [安装](#安装) · [试跑示例](#试跑示例) · [常用指令](#常用指令) · [脚本手册](references/commands.md) · [渲染策略](references/render.md)
+
+## 4.0 按证据推进制作
+
+> 用 $astra-3d-studio 做一段茶壶倒水的写实特写。目标设备是 M5 24 GB。先看参考和壶口轮廓，测壶嘴、液面及倒影。沿途检查水流与动作，先给我看最难的一秒和一个备用角度。保留执行记录与未验证项。
+
+[从任务到交付](references/workflow.md) · [按题材选检查点](references/criteria.md) · [三组作品对照与限制](references/benchmarks.md)
+
+| 使用场景 | 4.0 工具 |
+|---|---|
+| 摄影、动画、可编辑资产、交互原型 | [冻结项目要求](assets/workflow/brief.json)，实际执行、判退、续作和离线进度页 |
+| 设备和画面预算 | [测量直接可见面积](scripts/focus.py)，保护指定主体，以本机试渲和内存压力安排批次 |
+| 产品与静物 | [材质和摄影棚](references/finish.md)，物理尺度的釉面、陶胎、金属和多角度检查 |
+| 真实场景 | [幕墙、道路与海岸](references/district-finish.md)，保留地图依据和表现假设 |
+| 动画与自然现象 | [基于同一物理缓存的画面与时间检查](references/surf-finish.md)，逐帧检查轨迹和成片解码 |
+
+无需迁移旧工程。新流程以一个镜头或资产为单位，项目保存在仓库外。Python 3.9+，检查图像需 Pillow。Blender、FFmpeg 和签署工具按工作类型选用。运行以下命令只创建制作记录，不会安装软件、下载参考或执行项目内命令。
+
+```sh
+python3 scripts/workflow.py start ../ceramic-job --brief assets/workflow/brief.json
+python3 scripts/workflow.py status ../ceramic-job --html ../ceramic-job/progress.html
+```
+
+独立评审需要真实观察。预览无需配置签署，正式签署包由外部保存的项目指纹和审查身份共同约束。Skill 无法控制绕开脚本的手工操作，技术通过也不能证明画面达到摄影水平。
 
 ## 3.2 城市、校园和航拍
 

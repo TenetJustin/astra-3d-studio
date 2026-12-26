@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra 4.0 · 原图对照</title>
+<style>
+*{box-sizing:border-box}body{background:#13181c;color:#f7f3e9;font:15px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0}
+main{max-width:1376px;margin:auto;padding:26px clamp(12px,3vw,36px)}header,nav,.row,.labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,.labels{justify-content:space-between}header{padding-bottom:20px;border-bottom:1px solid #384045}
+small{font-size:12px;letter-spacing:.12em;font-weight:600;color:#95d8c1}h1{font-size:clamp(22px,3vw,31px);font-weight:600;line-height:1.35;margin:4px 0}
+button{color:#dce4e6;background:#20282e;border:1px solid #435059;border-radius:20px;font:inherit;padding:6px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#bcebd6;color:#0b201b;border-color:#bcebd6}button:hover{border-color:#ecf3ee}
+.row{font-size:13px;min-height:45px;color:#b7c4cd;margin:8px 0}#mode button{font-size:13px;padding:4px 12px}
+#viewer{position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;max-width:100%;width:100%;margin:auto;user-select:none;background:#0d1114}
+img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;display:block}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}#bar{position:absolute;top:0;bottom:0;left:var(--x);border-left:1px solid white;filter:drop-shadow(0 0 3px #0008)}
+#bar span{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);border-radius:50%;height:34px;width:34px;display:grid;place-items:center;background:#f5f3eb;color:#172224;font-size:19px}
+.labels{font-size:13px;color:#bdc8cc;margin:8px auto;flex-wrap:nowrap}input{flex:1;min-width:45px;accent-color:#9edabb}section{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0 28px}
+p{color:#c4cdd1;margin:4px 0}footer{font-size:12px;color:#a0aeb6;border-top:1px solid #39454d;padding:13px 0}a{color:#addfcf}
+@media(max-width:700px){section{grid-template-columns:1fr;gap:12px}button{font-size:13px;padding:6px 10px}.labels{font-size:12px}main{padding-top:13px}nav{gap:5px}header{gap:14px}}
+</style>
+<main><header><div><small>ASTRA　/　04</small><h1>同机位原图对照</h1></div><nav id="tabs"></nav></header>
+<div class="row"><span id="settings"></span><nav id="mode"><button>原版</button><button>拖动对比</button><button>新版</button></nav></div>
+<div id="viewer"><img id="after" alt="调整后"><img id="before" alt="调整前"><div id="bar"><span>↔</span></div></div>
+<div class="labels"><span>调整前</span><input type="range" min="0" max="100" value="50" aria-label="左侧原版画面占比"><span>调整后</span></div>
+<section><div><small>观察位置</small><p id="finding"></p></div><div><small>验证范围</small><p id="limit"></p></div></section>
+<footer>原始 PNG，按视口等比显示。拖动图片或用滑块方向键检查。对照样片未经外部签署，运行时间来自共享 Linux CPU。<span id="credits"></span></footer></main>
+<script>
+const rows=/*PAIRS*/[], by=id=>document.getElementById(id), viewer=by('viewer'), slider=document.querySelector('input');
+const toggle=(nav,n)=>[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+function show(q){let x=Math.min(100,Math.max(0,Math.round(q)));slider.value=x;viewer.style.setProperty('--x',x+'%');by('bar').hidden=x===0||x===100;toggle(by('mode'),x===100?0:x===0?2:1)}
+function pick(i){const r=rows[i], [w,h]=r.size;toggle(by('tabs'),i);viewer.style.aspectRatio=w+'/'+h;viewer.style.width='min(100%, '+w+'px, '+(86*w/h)+'vh)';
+document.querySelector('.labels').style.width=viewer.style.width;
+by('before').src='data:image/png;base64,'+r.a;by('after').src='data:image/png;base64,'+r.b;
+by('settings').textContent=w+' × '+h+'　·　'+r.control;
+for(const k of ['finding','limit'])by(k).textContent=r[k];show(50)}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.title;b.onclick=()=>pick(i);by('tabs').append(b)});
+[...by('mode').children].forEach((b,i)=>b.onclick=()=>show(100-i*50));slider.oninput=()=>show(slider.value);
+function pointer(e){const b=viewer.getBoundingClientRect();show((e.clientX-b.x)*100/b.width)}
+viewer.onpointerdown=e=>{viewer.setPointerCapture(e.pointerId);pointer(e)};viewer.onpointermove=e=>{if(viewer.hasPointerCapture(e.pointerId))pointer(e)};
+if(rows.some(r=>r.title.includes('维港')))by('credits').innerHTML=' 维港数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>、<a href="https://github.com/william-wei-zhu/opencities">OpenCities</a>（ODbL）、<a href="https://zenodo.org/records/18887460">OpenGeoHub 与 Open-Earth-Monitor GEDTM30 v1.2，Ho 等，2025</a>（CC BY 4.0，已重采样、修正近岸）和 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>（远山拼合处理）。';
+if(rows.length)pick(0);
+</script></html>

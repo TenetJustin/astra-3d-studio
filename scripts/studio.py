@@ -53,7 +53,7 @@ def options():
 def run(args):
     out = args.out.resolve()
     out.mkdir(parents=True)
-    summary = dict(version="3.2.0", source=args.source.name, steps=[], technical="pending",
+    summary = dict(version="4.0.0", source=args.source.name, steps=[], technical="pending",
                    visual="unreviewed", mesh_warnings={})
 
     def record():

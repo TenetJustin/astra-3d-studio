@@ -1,0 +1,51 @@
+{
+  "id": "orbit",
+  "domain": "机械动画 · 轨道",
+  "maker": "artist",
+  "intent": "design",
+  "reviewers": [
+    "critic"
+  ],
+  "requirements": {
+    "motion": "逐帧检查球心沿轨道运动无突跳",
+    "scale": "复查轴心、连杆和遮挡",
+    "time": "确认准确两秒、24 fps、无音轨与最后一帧"
+  },
+  "references": [
+    {
+      "kind": "drawing",
+      "file": "drawing.png",
+      "source": "项目提供的机械结构图，启动前换成自己的实际来源",
+      "license": "内部参考，需确认",
+      "scope": "连杆比例与投影"
+    }
+  ],
+  "size": [
+    1280,
+    720
+  ],
+  "budget": {
+    "memoryGiB": 24,
+    "reserveGiB": 6,
+    "diskGiB": 2,
+    "seconds": 600
+  },
+  "files": {
+    "layout": "layout.png",
+    "source": "work.blend",
+    "audit": "audit.json",
+    "neutral": "neutral.png",
+    "trial": "pilot.png",
+    "holdout": "holdout.png",
+    "dependencies": [],
+    "extras": [],
+    "final": "final.mp4",
+    "trace": "trace.json"
+  },
+  "motion": {
+    "fps": 24,
+    "frames": 48,
+    "audio": false,
+    "maxJump": 0.15
+  }
+}

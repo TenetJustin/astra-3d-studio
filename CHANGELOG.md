@@ -1,3 +1,12 @@
+# Astra 3D Studio 4.0.0
+
+保留 3.2 及之前的入口、资产、格式和工具。正式制作建议从[项目流程](references/workflow.md)开始。
+
+- 冻结需求、输入、画幅、角色和预算。项目状态支持分阶段执行、设备探测、依赖失效、退回与复审、原尺寸证据与离线进度快照。签署交付核验外部身份、独立项目指纹、评审和文件字节。普通模式仍可制作和查看预览。
+- 新增通用 Blender 首交点和可见性抽样、灰模、中性光、双机位与动画轨迹证明。逐帧检查和 FFmpeg 解码，使用真实试渲热区、进程内存与可用的 macOS 系统计数器作资源判断。没有 Mac M5 实机成绩。
+- 新增可复用材质摄影棚、区域精修、岩岸水面着色与时间抗锯齿，以及[三组基准](references/benchmarks.md)。原版独立模拟和地图浏览保持兼容。
+- 新增测试覆盖跳过步骤、旧审批、缺证、越界文件、过期纹理、虚假计时、帧数、运动、签署归档和遮挡。命令为 `python3 -m unittest discover -s tests -v`，及在 Blender 出厂后台、关闭自动运行的条件下依次执行 `tests/blender_workflow.py`、`tests/blender_finish.py`、`tests/blender_district.py`。继续执行原有回归，依赖缺失和跳过项需单列。
+
 # Astra 3D Studio 3.2.0
 
 沿用原 Skill 名称和已有场地、工程与流程。参考 OpenCities 的位置、证据、分级细节和按需加载方法，在 Astra 中独立实现[大场景工具](references/city.md)。

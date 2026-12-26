@@ -1,5 +1,7 @@
 # 操作手册
 
+4.0 正式制作先按[项目执行与复验](workflow.md)建立记录，再由各阶段调用下列工具。[题材验收条件](criteria.md) · [同机位基准](benchmarks.md)
+
 在项目副本中运行。将 SKILL 设为实际的技能目录，BLENDER 设为匹配工程的可执行文件。macOS 常见路径为 /Applications/Blender.app/Contents/MacOS/Blender。不要在技能目录存放项目数据。查看器和地点模板需要 Node 与 npm，合成需要 FFmpeg 与 ffprobe。
 
 ## 选择入口

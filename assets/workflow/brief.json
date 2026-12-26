@@ -1,0 +1,18 @@
+{
+  "id":"blue-ceramic",
+  "domain":"产品摄影 · 釉陶",
+  "maker":"artist",
+  "intent":"realistic",
+  "reviewers":["critic"],
+  "requirements":{
+    "silhouette":"核对瓶口厚度、肩线和底足，无意外形变。",
+    "surface":"对照实拍，蓝釉高光保留微观起伏，金线与釉层反射有区别。",
+    "contact":"原机位和留出角度的底足都正确落地，检查反光、接触阴影和画面四角。"
+  },
+  "references":[{"file":"ref.jpg","kind":"photo","source":"https://commons.wikimedia.org/wiki/File:Ian_Sprague_spheroidal_stoneware_vase_St_Kilda_1-12-2015.jpg","license":"CC BY-SA 4.0 · 见原作者页，仅供内部对照","scope":"釉面、口沿及足部质感。器形、颜色、机位不同。"}],
+  "size":[960,960],
+  "budget":{"memoryGiB":24,"reserveGiB":6,"diskGiB":2,"seconds":600},
+  "files":{"layout":"layout.png","source":"work.blend","audit":"audit.json",
+    "neutral":"neutral.png","trial":"pilot.png","holdout":"holdout.png",
+    "dependencies":[],"extras":[],"final":"final.png"}
+}
