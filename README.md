@@ -1,10 +1,33 @@
-# Astra 3D Studio 3.1
+# Astra 3D Studio 3.2
 
 **用自然语言创建、修改和交付可编辑的三维作品。** 这是一个给 Codex 使用的 Skill。你可以从一句描述、照片、图纸或已有的 Blender 工程开始，让 Codex 建立模型、调整指定部件，再按需导出图片、视频、GLB 或可离线打开的交互网页。
 
 例如，你可以先做一台相机，下一轮只换镜头环的材质，最后用同一个模型做产品展示页。Skill 会引导 Codex 保留原工程、检查改动范围，并重新打开交付文件验证结果。
 
 [安装](#安装) · [试跑示例](#试跑示例) · [常用指令](#常用指令) · [脚本手册](references/commands.md) · [渲染策略](references/render.md)
+
+## 3.2 城市、校园和航拍
+
+**先沿镜头走一遍，再决定精建哪些楼。** 支持 OpenCities、本地 OSM XML、GeoJSON、地形格网与分类点云。将场景分块，按航线选择细节、预载并回收。可以单独替换地标，检查改动涉及的区块，再把指定时刻导出为可编辑的 Blender 工程。原有 Skill 名称、建模、模拟、渲染与网页入口保持不变。
+
+> $astra-3d-studio 在 M5 24 GB 上制作这片街区的可编辑模型。先从数据核实地标位置、高度和来源，用一次航拍和一次地面穿行检查天际线、入口和架空通道。比较 64 米和 128 米分块，按实测内存和画质选方案。先交互预览，再把最难的机位导出到 Blender，明确哪些立面和高度仍是推断。
+
+| 目标 | 操作 |
+| --- | --- |
+| 先用自带公园检查低飞和架空层 | [分块、预算、两种网页与航拍预览](references/city.md) · [路线](assets/city/park-route.json) · [单体改稿](assets/city/loft.json) |
+| 用自己的数据建城 | [地图及 OpenCities 导入](references/city-import.md) · [高程和点云校准](references/city-survey.md) |
+| 只把镜头需要的部分交给 Blender | [机位、地形、分段楼体、材质与阵列](references/city-blender.md) |
+| 本机对比与经验复用 | [分块对照脚本](assets/city/compare.sh) · [记录与召回](references/city-lessons.md) |
+
+在仓库根目录运行以下命令可直接检查原版公园的镜头路径。使用 Python 3.9+ 标准库，输出目录要是新路径。网页预览、地图导入和 Blender 分别按需准备依赖。
+
+```sh
+python3 scripts/city.py build assets/starter/site.json --tile 32 --strict \
+  --route assets/city/park-route.json --landmark assets/city/loft.json --out park-pack
+python3 scripts/city.py verify park-pack --strict
+```
+
+在已装好 starter 的 npm 依赖后，运行 `node assets/starter/city-build.mjs park-pack --out park.html`。香港测试的 [21 秒航线](assets/city/harbour-route.json)与[复现说明](references/city.md)也已提供。仓库未内置真实地区的地图或图像。
 
 ## 3.1 模拟与改稿
 
@@ -91,6 +114,7 @@ git clone https://github.com/TenetJustin/astra-3d-studio.git "$HOME/.agents/skil
 
 | 你想做什么 | 运行环境需要什么 |
 | --- | --- |
+| 城市分块、地形校准与经验记录 | Python 3.9+。原始地图导入另需 Shapely 2 和 GEOS 3.11+，WebGL 巡检复用 starter 的 npm 依赖 |
 | 试跑下方网页示例、制作 GLB 查看器 | Node.js 18+、npm，以及支持 WebGL 2 的浏览器 |
 | 建模、改模、渲染或从 Blender 导出 GLB | 能打开源工程的 [Blender](https://www.blender.org/download/)，通过其内置 Python 执行脚本 |
 | 组合工作流、同机位对照拼图 | Python 3.9+ 与 Blender，拼图需在普通 Python 环境中安装 Pillow 9.1+。已用 Blender 4.3.2 测试 |

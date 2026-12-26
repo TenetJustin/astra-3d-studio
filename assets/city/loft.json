@@ -1,0 +1,10 @@
+{
+  "id": "loft",
+  "sources":[{"id":"loft-demo","ref":"虚构立面设计方案 A"}],
+  "set": {
+    "level":"待核", "sourceIds":["loft-demo"], "evidence":{"floors":{"method":"concept","sourceIds":["loft-demo"]}},
+    "name":"架空书屋 · 试验方案", "color":"#c99265", "floors":2,
+    "facade":{"bay":4, "balconies":true},
+    "note":"虚构示例。保留底层通道，比较立面开间与遮挡。"
+  }
+}

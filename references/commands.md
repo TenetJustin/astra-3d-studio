@@ -11,6 +11,8 @@
 
 - [技术选型和改稿测时](routes.md) · [海浪项目](surf.md) · [数值场](waves.md) · [分块归档](sparse-grid.md) · [Metal 预览](optics.md) · [拟音](foley.md)
 
+- [城市分块、航拍与地面巡检](city.md) · [地图导入](city-import.md) · [高程与点云](city-survey.md) · [Blender 单步工程](city-blender.md) · [本地经验](city-lessons.md)
+
 ## 检查与修改
 
 先核实文件版本、外链路径、合成器写出节点、插件和驱动。关闭自动执行可能影响依赖脚本的项目，需单独检查。默认操作当前场景，使用新输出目录。复杂绑定或库覆盖先写任务专用脚本。

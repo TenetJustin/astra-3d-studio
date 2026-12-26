@@ -1,3 +1,12 @@
+# Astra 3D Studio 3.2.0
+
+沿用原 Skill 名称和已有场地、工程与流程。参考 OpenCities 的位置、证据、分级细节和按需加载方法，在 Astra 中独立实现[大场景工具](references/city.md)。
+
+- 导入本地 OpenCities 地点与分段地标、GeoJSON 和 OSM XML。支持可选高程、ESRI ASCII Grid、未压缩 LAS 及文本点云校准，按字段记录来源、冲突和推测。近岸视觉修正默认关闭。
+- 按三维范围分块，轨迹包含地面和航拍视角。LOD0 至 LOD4 支持预算、预取、切换缓冲和穿楼检查。可保存独立地标覆盖，另存项目复验与用户偏好。
+- 新增网页路线巡检与 Blender 指定步生成。网页提供按需流式和离线打包。静态 Blender 工程保留地标、窗格、分区与参考来源。面向相机的预览会省去部分视野外物体，拍摄前另查反射和投影。
+- 在下方既有回归基础上，运行 `python3 -m unittest discover -s tests -p "test_city*.py" -v`、`python3 tests/web_city.py`、`blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/blender_city.py`。Web 测试使用 Playwright 与 Chromium，流式请求在本地拦截。确认 Shapely 2 的测试实际执行。Linux CPU 的结果不能预测 Mac Metal 帧率或统一内存压力。
+
 # Astra 3D Studio 3.1.0
 
 保留 3.0 及以前的工作流与文件格式。新工具集中在[模拟与反复改稿](references/surf.md)，不改变默认的 Blender 建模入口。

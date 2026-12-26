@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 场景巡检</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1d26;color:#e4eee9;font:14px/1.55 system-ui,sans-serif}
+#shell{max-width:1680px;margin:auto;padding:18px 3vw}
+header,footer,nav,#info{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin:0 0 16px}
+small,.accent{color:#90dec7;font-size:12px;letter-spacing:.14em}
+h1{font-size:clamp(20px,3.4vw,32px);margin:2px 0;letter-spacing:.03em;font-weight:570}
+#stats{font:14px ui-monospace,monospace;white-space:pre;line-height:1.8;text-align:right}
+#stage{position:relative;overflow:hidden;background:#1c3341;border-radius:10px}
+canvas{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
+#load,#pick{position:absolute;top:12px;left:12px;color:white;background:#0c2130ed;border-radius:7px;padding:12px 16px;max-width:min(92%,380px);white-space:pre-line;max-height:82%;overflow:auto;overflow-wrap:anywhere}
+#pick{top:auto;bottom:12px;cursor:pointer}
+nav{margin:17px 0}button{border:1px solid #425b65;padding:8px 14px;background:#16303d;color:inherit;border-radius:7px;cursor:pointer;font:inherit}
+button:hover{background:#214755}#play{background:#9fe4ca;color:#09222b;font-weight:650}
+input{min-width:70px;flex:1;accent-color:#90dec7}
+#time{font-variant-numeric:tabular-nums}
+#info{border-top:1px solid #37505e;padding:13px 0;color:#bfd0d6}
+footer{font-size:12px;color:#9bb4bc;justify-content:start;gap:4px 12px}a{color:inherit}
+details{margin-top:10px;font-size:12px;overflow-wrap:anywhere;color:#9fbac2}
+@media(max-width:650px){#shell{padding:12px}header,nav{gap:7px}#stats{font-size:11px;text-align:left}nav input{order:-1;flex-basis:100%}button{padding:5px 10px}#pick{font-size:12px}#info{font-size:12px}}
+</style>
+<div id="shell">
+<header><div><small>ASTRA　/　3.2　　场景巡检</small><h1 id="name"></h1></div><div id="stats"></div></header>
+<div id="stage"><canvas id="view" aria-label="沿预设路线观察三维场景，点击建筑显示依据"></canvas>
+<div id="load">正在准备几何数据…</div><div id="pick" hidden title="点击收起"></div></div>
+<nav><button id="play">播放</button><button id="back" aria-label="上一步">←</button>
+<input type="range" id="seek" aria-label="拍摄路径" min="0" step="1" value="0">
+<button id="next" aria-label="下一步">→</button><span id="time"></span><button id="mode">细节分级</button></nav>
+<div id="info"><span id="hint"></span><span id="budget"></span></div>
+<footer id="credits"></footer>
+<details><summary>数据来源与检查范围</summary><p id="notes"></p><div id="sources"></div></details>
+</div>
+<script id="payload" type="application/json">/*PAYLOAD*/</script>
+<script>/*BUNDLE*/</script></html>
