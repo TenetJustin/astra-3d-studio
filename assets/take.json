@@ -1,0 +1,16 @@
+{
+  "id": "S01",
+  "blend": "shot.blend",
+  "device": "METAL",
+  "start": 1,
+  "end": 900,
+  "fps": 60,
+  "reserve": 0.25,
+  "extra_gib": 2,
+  "windows": [
+    {"start": 1, "count": 8, "weight": 0.7},
+    {"start": 430, "count": 12, "weight": 0.3}
+  ],
+  "baked": false,
+  "dependencies": []
+}

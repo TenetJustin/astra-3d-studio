@@ -1,4 +1,4 @@
-"""Encode contiguous six-digit PNG frames to H.264. Python 3.9+, FFmpeg and ffprobe."""
+"""Encode six-digit PNG frames to H.264. Python 3.9+, FFmpeg and ffprobe."""
 from pathlib import Path
 from fractions import Fraction
 import argparse,json,subprocess,struct,tempfile,os
@@ -6,15 +6,17 @@ ap=argparse.ArgumentParser()
 ap.add_argument("folder",type=Path)
 ap.add_argument("output",type=Path)
 ap.add_argument("--start",type=int,default=1)
+ap.add_argument("--step",type=int,default=1,help="Stride through input frames. Set --fps to the output rate.")
 ap.add_argument("--count",type=int,required=True)
 ap.add_argument("--fps",type=Fraction,default=Fraction(24))
 ap.add_argument("--audio",type=Path)
 ap.add_argument("--srgb",action="store_true",help="Input is full-range RGB sRGB. Encode limited-range BT.709 matrix, retain sRGB transfer.")
 args=ap.parse_args()
-if args.fps<=0 or args.count<1 or args.start<0 or args.output.suffix.lower()!='.mp4' or args.output.exists():
-    ap.error("Expected positive fps and frame count, nonnegative start and unused MP4 path")
+if args.fps<=0 or args.step<1 or args.count<1 or args.start<0 or args.output.suffix.lower()!='.mp4' or args.output.exists():
+    ap.error("Expected positive fps, step and frame count, nonnegative start and unused MP4 path")
 first=None
-for k in range(args.start,args.start+args.count):
+numbers=range(args.start,args.start+args.step*args.count,args.step)
+for k in numbers:
     p=args.folder/f'frame-{k:06d}.png'
     if not p.is_file(): raise SystemExit('Missing frame: '+p.name)
     with p.open('rb') as f: h=f.read(24)
@@ -24,7 +26,17 @@ for k in range(args.start,args.start+args.count):
     if size!=first or any(x%2 for x in size): raise SystemExit('Need equal even sizes: '+p.name)
 with tempfile.TemporaryDirectory(dir=args.output.parent) as d:
     temp=Path(d)/'movie.mp4'
-    cmd=['ffmpeg','-nostdin','-v','error','-xerror','-framerate',str(args.fps),'-start_number',str(args.start),'-i',str(args.folder/'frame-%06d.png')]
+    folder=args.folder
+    if args.step!=1:
+        # A view of the exact requested frames, without copying a large sequence.
+        folder=Path(d)
+        for i,k in enumerate(numbers,start=args.start):
+            source=(args.folder/f'frame-{k:06d}.png').resolve()
+            try:
+                os.link(source,folder/f'frame-{i:06d}.png')
+            except OSError:
+                (folder/f'frame-{i:06d}.png').symlink_to(source)
+    cmd=['ffmpeg','-nostdin','-v','error','-xerror','-framerate',str(args.fps),'-start_number',str(args.start),'-i',str(folder/'frame-%06d.png')]
     if args.audio:
         cmd+=['-i',str(args.audio),'-map','0:v:0','-map','1:a:0','-af','apad','-c:a','aac','-b:a','192k']
     if args.srgb:

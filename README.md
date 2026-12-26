@@ -1,4 +1,4 @@
-# Astra 3D Studio 2.0
+# Astra 3D Studio 3.0
 
 **用自然语言创建、修改和交付可编辑的三维作品。** 这是一个给 Codex 使用的 Skill。你可以从一句描述、照片、图纸或已有的 Blender 工程开始，让 Codex 建立模型、调整指定部件，再按需导出图片、视频、GLB 或可离线打开的交互网页。
 
@@ -6,7 +6,24 @@
 
 [安装](#安装) · [试跑示例](#试跑示例) · [常用指令](#常用指令) · [脚本手册](references/commands.md) · [渲染策略](references/render.md)
 
-## 2.0 快速上手
+## 3.0 快速上手
+
+**新影片从最难的一小段开始。** 先看机位、实拍与光线，再测一段连续动作。样片认可后只渲缺帧。保留原有建模、场地、交互和视频入口，旧工程无需迁移。详见[更新和测试](CHANGELOG.md)。
+
+> $astra-3d-studio 在我的 M5 24 GB 上做 15 秒 1080p60 单镜头。先按参考确定构图和光线，让两个候选竞争同一关键画面。我选定方向后再动画。试一帧后等我确认短测预算。用普通段和最难动作估时，检查支点和闪烁，先给 30 fps 预览，保留原帧补齐 60 fps。剩余时间不足先告诉我能保住画质的片长。
+
+| 需求 | 入口 |
+| --- | --- |
+| 逐秒动作、参考和拍摄约定 | [导演流程与第一人称模板](references/director.md) · [来源表](assets/sources.csv) |
+| 在 Mac 核对 Metal，计算剩余帧与预算 | [试拍、审片和分批执行](references/take.md) · [配置](assets/take.json) |
+| 原场景渲染、中断后继续 | [原机位渲染](references/render-pass.md) |
+| 对照实拍、定位纹理闪烁与角色滑动 | [亮度、色偏和光流](references/visual-check.md) · [逐帧接触检查](references/motion.md) |
+| 比较两个匿名候选和反转左右 | [盲评包](references/blind-pair.md) |
+| 不用外部模型试跑 | [机械星仪示例](references/take.md#5无素材演练) |
+
+在仓库根目录可先运行 `python3 scripts/take.py plan assets/take.json --hours 8`。这一步不会开渲。示例给出每帧 24 秒的时间上限，实际速度由本机试拍决定。
+
+## 可编辑建模快速上手
 
 继续使用 `$astra-3d-studio`。已有项目不需要迁移。旧的对象名补丁、场地模板、视频工具、设备测试和逐镜验收仍可用。[版本说明与测试方法](CHANGELOG.md)
 
@@ -61,6 +78,7 @@ git clone https://github.com/TenetJustin/astra-3d-studio.git "$HOME/.agents/skil
 | 试跑下方网页示例、制作 GLB 查看器 | Node.js 18+、npm，以及支持 WebGL 2 的浏览器 |
 | 建模、改模、渲染或从 Blender 导出 GLB | 能打开源工程的 [Blender](https://www.blender.org/download/)，通过其内置 Python 执行脚本 |
 | 组合工作流、同机位对照拼图 | Python 3.9+ 与 Blender，拼图需在普通 Python 环境中安装 Pillow 9.1+。已用 Blender 4.3.2 测试 |
+| 匿名对照、实拍测量、光流检查 | 分别按需准备 Pillow、NumPy、OpenCV。与渲染器的内置 Python 分开，详见[画面检查](references/visual-check.md) |
 | 校准图纸、检查场地或比较渲染耗时 | Python 3.9+，可选安装 Shapely 2 做平面拓扑检查 |
 | 把连续 PNG 帧合成为 MP4 | Python 3.9+、带 libx264 的 FFmpeg 和 ffprobe |
 
